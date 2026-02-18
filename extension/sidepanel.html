@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S.</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- 1. Minimal Header -->
+    <header class="header">
+      <div class="logo-glyph" id="logoGlyph">
+        <span class="material-symbols-outlined">temp_preferences_custom</span>
+        <span class="logo-label">JARVIS</span>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="historyBtn" title="History">
+          <span class="material-symbols-outlined">history</span>
+        </button>
+        <button class="header-btn" id="settingsBtn" title="Settings">
+          <span class="material-symbols-outlined">tune</span>
+        </button>
+        <button class="header-btn" id="closeBtn" title="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Hero Command Input -->
+    <div class="hero-input-area" id="heroInputArea">
+      <div class="command-input-container" id="commandInputContainer">
+        <textarea id="commandInput" placeholder="What should I do?" rows="1"></textarea>
+        <div class="command-toolbar">
+          <div class="command-toolbar-left">
+            <button class="tool-btn" id="attachBtn" title="Attach file">
+              <span class="material-symbols-outlined">add_circle</span>
+            </button>
+            <input type="file" id="fileInput" accept="image/*,.pdf,.txt,.csv,.json" style="display:none;">
+          </div>
+          <div class="command-toolbar-right">
+            <select id="modelSelect" class="model-select">
+              <option value="">Model</option>
+              <option value="gpt-4o">GPT-4o</option>
+              <option value="gpt-4o-mini">4o Mini</option>
+              <option value="gpt-4.1">GPT-4.1</option>
+              <option value="gpt-4.1-mini">4.1 Mini</option>
+            </select>
+            <button class="tool-btn" id="micBtn" title="Voice input">
+              <span class="material-symbols-outlined">mic</span>
+            </button>
+            <button class="send-btn" id="sendBtn" title="Run">
+              <span class="material-symbols-outlined">arrow_upward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="attachmentPreview" class="attachment-preview" style="display:none;"></div>
+      <div id="commandPalette" class="command-palette" style="display:none;">
+        <div class="command-palette-header">
+          <span class="material-symbols-outlined">terminal</span>
+          <span>Commands</span>
+        </div>
+        <div id="commandList" class="command-list"></div>
+      </div>
+    </div>
+
+    <!-- 3. Context Strip -->
+    <div class="context-strip" id="contextStrip" style="display:none;">
+      <span class="context-icon material-symbols-outlined" id="contextIcon">language</span>
+      <span class="context-text" id="contextText"></span>
+    </div>
+
+    <!-- 4. Smart Action Chips -->
+    <div class="action-chips" id="actionChips"></div>
+
+    <!-- 5. Execution Feed -->
+    <div class="execution-feed" id="executionFeed">
+      <div class="welcome-state" id="welcomeState">
+        <div class="welcome-glyph">
+          <span class="material-symbols-outlined">psychology_alt</span>
+        </div>
+        <p class="welcome-title">Ready to assist</p>
+        <p class="welcome-sub">Ask anything or give a command</p>
+      </div>
+    </div>
+
+    <!-- Stop Bar -->
+    <div class="stop-bar" id="stopBar" style="display:none;">
+      <button class="stop-execution-btn" id="stopBtn">
+        <span class="material-symbols-outlined">stop_circle</span>
+        <span>Stop</span>
+      </button>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-overlay" id="settingsPanel" style="display:none;">
+      <div class="settings-panel">
+        <div class="settings-header">
+          <span class="settings-title">Settings</span>
+          <button class="header-btn" id="settingsClose">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="settings-body">
+          <label class="settings-label">
+            <span>Playwright Headless</span>
+            <input type="checkbox" id="autoHeadless">
+          </label>
+          <label class="settings-label">
+            <span>Live Screenshots</span>
+            <input type="checkbox" id="autoScreenshots" checked>
+          </label>
+          <div class="settings-divider"></div>
+          <button class="settings-danger-btn" id="clearHistory">
+            <span class="material-symbols-outlined">delete_sweep</span>
+            Clear all history
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Status Bar -->
+    <div class="status-bar">
+      <span id="statusDot" class="status-dot"></span>
+      <span id="statusText">Ready</span>
+    </div>
+  </div>
+
+  <script src="libs/marked.min.js"></script>
+  <script src="libs/purify.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

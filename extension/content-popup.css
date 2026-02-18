@@ -1,0 +1,217 @@
+/* Jarvis — Highlight & Explain Popup Styles (injected into pages) */
+
+.jarvis-selection-toolbar {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  z-index: 2147483647;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  animation: jarvis-fade-in 0.15s ease-out;
+}
+
+@keyframes jarvis-fade-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.jarvis-toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.jarvis-toolbar-btn:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.jarvis-toolbar-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Response Popup */
+.jarvis-popup {
+  position: fixed;
+  max-width: 420px;
+  max-height: 380px;
+  overflow-y: auto;
+  background: rgba(9, 9, 11, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  z-index: 2147483647;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  line-height: 1.6;
+  animation: jarvis-fade-in 0.2s ease-out;
+}
+
+.jarvis-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.jarvis-popup-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.jarvis-popup-title svg {
+  width: 14px;
+  height: 14px;
+  color: #6366f1;
+}
+
+.jarvis-popup-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.jarvis-popup-action-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+}
+
+.jarvis-popup-action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.jarvis-popup-body {
+  padding: 12px 16px 16px;
+}
+
+.jarvis-popup-body p { margin: 6px 0; }
+.jarvis-popup-body strong { color: #fff; font-weight: 600; }
+.jarvis-popup-body em { color: rgba(255, 255, 255, 0.6); }
+.jarvis-popup-body code {
+  background: rgba(99, 102, 241, 0.12);
+  color: #818cf8;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.jarvis-popup-body pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+.jarvis-popup-body pre code {
+  background: transparent;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+.jarvis-popup-body ul, .jarvis-popup-body ol { padding-left: 18px; margin: 6px 0; }
+.jarvis-popup-body li { margin: 3px 0; }
+.jarvis-popup-body a { color: #818cf8; text-decoration: none; }
+.jarvis-popup-body a:hover { text-decoration: underline; }
+
+.jarvis-popup-footer {
+  display: flex;
+  gap: 6px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.jarvis-popup-footer-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.jarvis-popup-footer-btn:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #818cf8;
+}
+
+/* Loading state */
+.jarvis-popup-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+}
+
+.jarvis-loading-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.jarvis-loading-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6366f1;
+  animation: jarvis-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.jarvis-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.jarvis-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes jarvis-dot-pulse {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Scrollbar inside popup */
+.jarvis-popup::-webkit-scrollbar { width: 4px; }
+.jarvis-popup::-webkit-scrollbar-track { background: transparent; }
+.jarvis-popup::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 20px; }

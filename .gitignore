@@ -1,0 +1,39 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS
+thumbs.db
+.DS_Store
+.idea/
+
+# Secrets — never commit
+.env
+
+# Runtime data — local only
+data/browser_profile/
+data/chroma/
+data/history.json
+data/jarvis_memory.db
+data/meanwhile.json
+
+# Playwright browser binaries
+.playwright/
+
+# Audio temp files
+speech.mp3
+*.mp3
+*.wav
+
+# Python venv
+venv/
+.venv/
+env/
+
+# Build
+dist/
+build/
+*.egg-info/

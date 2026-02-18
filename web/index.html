@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S.</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="arc-reactor">
+                        <div class="arc-ring ring-1"></div>
+                        <div class="arc-ring ring-2"></div>
+                        <div class="arc-ring ring-3"></div>
+                        <div class="arc-core"></div>
+                    </div>
+                    <span>J.A.R.V.I.S.</span>
+                </div>
+            </div>
+
+            <div class="nav-items">
+                <button class="nav-item active" data-panel="chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Chat
+                </button>
+                <button class="nav-item" data-panel="devices">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    Devices
+                </button>
+                <button class="nav-item" data-panel="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- HUD Status Bar -->
+            <div class="hud-bar">
+                <div class="hud-scan-line"></div>
+                <div class="hud-widget">
+                    <div class="hud-label">TIME</div>
+                    <div class="hud-value" id="hudTime">--:--:--</div>
+                    <div class="hud-sublabel" id="hudDate">---</div>
+                </div>
+                <div class="hud-widget">
+                    <div class="hud-label">WEATHER</div>
+                    <div class="hud-value" id="hudWeather">--</div>
+                    <div class="hud-sublabel" id="hudWeatherDetail">---</div>
+                </div>
+                <div class="hud-widget">
+                    <div class="hud-label">SYSTEM</div>
+                    <div class="hud-value" id="hudBackend">--</div>
+                    <div class="hud-sublabel" id="hudUptime">---</div>
+                </div>
+                <div class="hud-widget">
+                    <div class="hud-label">DEVICES</div>
+                    <div class="hud-value" id="hudDevices">--</div>
+                    <div class="hud-sublabel">online</div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="panel active" id="panel-chat">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message jarvis">
+                            <div class="message-avatar">J</div>
+                            <div class="message-content">
+                                <p>Good day, Sir. All systems are online and at your disposal. How may I assist you?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <div class="message-avatar jarvis-speaking">J</div>
+                        <div class="typing-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="chat-input-wrapper">
+                            <input type="text" id="chatInput" placeholder="Ask Jarvis something..." autocomplete="off">
+                            <button id="ttsToggle" class="mic-btn" title="Mute Jarvis (Ctrl+M)" onclick="toggleTTS()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            </button>
+                            <button id="wakeWordToggle" class="mic-btn" title="Wake word OFF (click to enable)" onclick="toggleWakeWord()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            </button>
+                            <button id="micBtn" class="mic-btn" title="Voice input">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            </button>
+                            <button id="sendBtn" class="send-btn" title="Send message">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            </button>
+                        </div>
+                        <div class="input-hints">
+                            <span>Enter to send</span>
+                            <span>Ctrl+M mute</span>
+                            <span>Esc clear</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devices Panel -->
+            <div class="panel" id="panel-devices">
+                <div class="panel-header">
+                    <h2>Device Control</h2>
+                    <p class="panel-subtitle">Manage your smart devices</p>
+                </div>
+                <div class="devices-grid" id="devicesGrid">
+                    <div class="device-card" data-device="lights">
+                        <div class="device-header">
+                            <div class="device-icon lights-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                            </div>
+                            <div class="device-info">
+                                <h3>Smart Lights</h3>
+                                <span class="device-status" id="lights-status">Ready</span>
+                            </div>
+                        </div>
+                        <div class="device-controls">
+                            <button class="device-btn on" onclick="controlDevice('lights', 'on')">ON</button>
+                            <button class="device-btn off" onclick="controlDevice('lights', 'off')">OFF</button>
+                        </div>
+                        <div class="device-slider">
+                            <label>Brightness</label>
+                            <input type="range" min="0" max="100" value="100" id="lightsBrightness" oninput="controlDevice('lights', 'dim', [this.value])">
+                            <span id="brightnessValue">100%</span>
+                        </div>
+                        <div class="color-buttons">
+                            <button class="color-btn warm" onclick="controlDevice('lights', 'color', ['warm'])" title="Warm"></button>
+                            <button class="color-btn cool" onclick="controlDevice('lights', 'color', ['cool'])" title="Cool"></button>
+                            <button class="color-btn red" onclick="controlDevice('lights', 'color', ['red'])" title="Red"></button>
+                            <button class="color-btn blue" onclick="controlDevice('lights', 'color', ['blue'])" title="Blue"></button>
+                            <button class="color-btn green" onclick="controlDevice('lights', 'color', ['green'])" title="Green"></button>
+                        </div>
+                    </div>
+
+                    <div class="device-card" data-device="printer">
+                        <div class="device-header">
+                            <div class="device-icon printer-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            </div>
+                            <div class="device-info">
+                                <h3>3D Printer</h3>
+                                <span class="device-status" id="printer-status">Ready</span>
+                            </div>
+                        </div>
+                        <div class="device-controls">
+                            <button class="device-btn on" onclick="controlDevice('printer', 'on')">ON</button>
+                            <button class="device-btn off" onclick="controlDevice('printer', 'off')">OFF</button>
+                        </div>
+                        <div class="device-controls">
+                            <button class="device-btn action" onclick="controlDevice('printer', 'pause')">PAUSE</button>
+                            <button class="device-btn action" onclick="controlDevice('printer', 'resume')">RESUME</button>
+                        </div>
+                        <div class="device-controls">
+                            <button class="device-btn status-btn" onclick="controlDevice('printer', 'status')">CHECK STATUS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="panel" id="panel-settings">
+                <div class="panel-header">
+                    <h2>Settings</h2>
+                    <p class="panel-subtitle">Configure Jarvis</p>
+                </div>
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3>Backend</h3>
+                        <p class="setting-value" id="settingBackend">-</p>
+                    </div>
+                    <div class="setting-card">
+                        <h3>Model</h3>
+                        <p class="setting-value" id="settingModel">-</p>
+                    </div>
+                    <div class="setting-card">
+                        <h3>TTS Voice</h3>
+                        <p class="setting-value" id="settingVoice">-</p>
+                    </div>
+                    <div class="setting-card">
+                        <h3>Wake Word</h3>
+                        <p class="setting-value" id="settingWakeWord">-</p>
+                    </div>
+                    <div class="setting-card">
+                        <h3>Devices</h3>
+                        <p class="setting-value" id="settingDevices">-</p>
+                    </div>
+                    <div class="setting-card full-width">
+                        <h3>Conversation</h3>
+                        <button class="btn-danger" onclick="clearHistory()">Clear History</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
