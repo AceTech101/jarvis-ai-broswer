@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Browser Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered browser copilot and agent — built by Josh",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "sidePanel",
+    "scripting",
+    "contextMenus",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Jarvis"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content-popup.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
